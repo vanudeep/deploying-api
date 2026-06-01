@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="3dfc8cb7-ad64-4bbd-a7de-976fee2fd7a5" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="deploying-apiFlow" doc:id="2045edab-64d1-4bc5-a9ae-0529969798e4" >
+		<http:listener doc:name="Listener" doc:id="d24e0803-c952-4136-b052-7b1331c2e8f7" config-ref="HTTP_Listener_config" path="/amazon"/>
+		<logger level="INFO" doc:name="Payload from source system Logger" doc:id="6f969e24-8599-438f-8341-8a639c7244d8" message="Received request from amazon:::::::: #[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="ea70735c-3c2f-4e20-8b40-7334f676cf54" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Transformed payload" doc:id="5bc5d65c-e253-4a45-b77a-02ea3bfa4474" message="Transformed payload #[payload]"/>
+	</flow>
+</mule>
