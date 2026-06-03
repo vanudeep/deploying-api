@@ -19,6 +19,6 @@ output application/json
 payload]]></ee:set-payload>
 			</ee:message>
 		</ee:transform>
-		<logger level="INFO" doc:name="Transformed payload" doc:id="5bc5d65c-e253-4a45-b77a-02ea3bfa4474" message="Transformed payload #[payload]"/>
+		<logger level="INFO" doc:name="Transformed payload" doc:id="5bc5d65c-e253-4a45-b77a-02ea3bfa4474" message="Transformed json payload #[payload]"/>
 	</flow>
 </mule>
